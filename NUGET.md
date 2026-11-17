@@ -69,7 +69,7 @@ parsed.NumberText.["/version"]      // "1.10"
 
 ## Learn more
 
-- Full README, examples, and the `JsonValue`-parity table: [github.com/dburriss/flexi-yaml](https://github.com/dburriss/flexi-yaml)
+- Documentation index, tutorial and how-to guides: [`docs/index.md`](https://github.com/dburriss/flexi-yaml/blob/main/docs/index.md)
 - API reference: [`docs/reference.md`](https://github.com/dburriss/flexi-yaml/blob/main/docs/reference.md)
 - Fable (JS/Python) support and known differences: [`docs/fable.md`](https://github.com/dburriss/flexi-yaml/blob/main/docs/fable.md)
 - Runnable example scripts: [`examples/`](https://github.com/dburriss/flexi-yaml/tree/main/examples)

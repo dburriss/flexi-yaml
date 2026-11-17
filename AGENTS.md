@@ -43,8 +43,8 @@ parser is **hand-written with zero dependencies** (no YamlDotNet, Fable-friendly
 supports anchors/aliases, multi-document streams, non-string mapping keys, and comment
 round-tripping via a separate `YamlDocument` type.
 
-Full target API: `docs/reference.md`. Usage examples and the YAML→`YamlValue` mapping table:
-`README.md`.
+Full target API: `docs/reference.md`. Docs are organised by Diataxis mode, indexed in `docs/index.md` (tutorial, how-to, reference, explanation).
+The YAML→`YamlValue` mapping table: `docs/yaml-mapping.md`.
 
 ## Commands
 
