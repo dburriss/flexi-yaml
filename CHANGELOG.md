@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-09
+
+### Fixed
+
+- Built with `--reflectionfree` so Native AOT apps (`PublishAot`) no longer get `IL2104`/`IL3053` from FSharp.Core. Without the flag the compiler emitted a `__DebugDisplay()` (body `sprintf "%+A"`) on every union and record, which Native AOT kept, pulling FSharp.Core's reflection-based printf into any app that merely constructed a value. The library no longer uses `%A` or the `printf` family at all (error messages are built with string concatenation). A test now asserts the built assembly has no `__DebugDisplay` methods.
+
+### Changed
+
+- Records and unions without an explicit `ToString` override (`YamlDocument`, `YamlPathStep`, `YamlNodeComments`, `YamlParsed`, `Pos`, `Span`, `YamlParseError`) no longer get a compiler-generated structural `ToString()`; a bare `ToString()` on them returns the type name. `YamlValue.ToString()` is unchanged: it is now an explicit override returning the same compact print as before. Exception message text is unchanged except `GetPath` (`path not found: [Key "a"; Index 0]`-style step list instead of the `%A` rendering).
+
 ## [0.2.1] - 2026-11-17
 
 ### Fixed

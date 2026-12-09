@@ -5,8 +5,9 @@
     <IsPackable>true</IsPackable>
     <PackageId>Flexi.Yaml</PackageId>
     <Description>A dependency-free YAML document API, shaped like FSharp.Data's JsonValue: a discriminated union DU you can pattern match, Parse/Load, a `?` dynamic operator and AsInteger()-style accessors.</Description>
-    <Version>0.2.1</Version>
-    <PackageReleaseNotes>The packed FSharp.Core dependency is now an explicit 8.0.403 minimum instead of the SDK default (0.2.0 accidentally required 11.0.101).</PackageReleaseNotes>
+    <Version>0.3.0</Version>
+    <PackageReleaseNotes>Built with `--reflectionfree` so Native AOT apps (`PublishAot`) no longer get `IL2104`/`IL3053` from FSharp.Core. Without the flag the compiler emitted a `__DebugDisplay()` (body `sprintf "%+A"`) on every union and record, which Native AOT kept, pulling FSharp.Core's reflection-based printf into any app that merely constructed a value. The library no longer uses `%A` or the `printf` family at all (error messages are built with string concatenation). A test now asserts the built assembly has no `__DebugDisplay` methods.
+Records and unions without an explicit `ToString` override (`YamlDocument`, `YamlPathStep`, `YamlNodeComments`, `YamlParsed`, `Pos`, `Span`, `YamlParseError`) no longer get a compiler-generated structural `ToString()`; a bare `ToString()` on them returns the type name. `YamlValue.ToString()` is unchanged: it is now an explicit override returning the same compact print as before. Exception message text is unchanged except `GetPath` (`path not found: [Key "a"; Index 0]`-style step list instead of the `%A` rendering).</PackageReleaseNotes>
     <Authors>Devon Burriss</Authors>
     <Title>Flexi.Yaml</Title>
     <Copyright>Copyright © 2026 Devon Burriss</Copyright>
@@ -18,6 +19,7 @@
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <OtherFlags>$(OtherFlags) --reflectionfree</OtherFlags>
     <IsAotCompatible Condition="'$(TargetFramework)' != 'netstandard2.0'">true</IsAotCompatible>
   </PropertyGroup>
   <ItemGroup>
