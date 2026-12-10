@@ -18,7 +18,7 @@ config.ToString(YamlSaveOptions.Flow)    // {name: web, port: 8080, tags: [http,
 config.ToString(4)                       // block style, 4-space indent
 ```
 
-Always pass an argument to `ToString`. A bare `x.ToString()` returns the F# structural display, not
+Always pass an argument to `ToString`. A bare `x.ToString()` returns a compact debug print (for `YamlValue`), not
 YAML.
 
 ## Write to a `TextWriter`

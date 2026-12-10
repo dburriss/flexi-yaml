@@ -52,11 +52,14 @@ return side tables keyed by JSON Pointer. Plain `Parse` is untouched and pays on
 
 ## Why a bare `ToString()` does not emit YAML
 
-F# type extensions cannot override the virtual `ToString()` declared on the original type. A call with
-no arguments therefore resolves to the compiler-generated structural formatter from
-`[<StructuredFormatDisplay>]`, which is convenient in F# Interactive and debugger views
-(`{name: "web"; port: 8080}`). Passing any argument (`x.ToString(YamlSaveOptions.None)` or
-`x.ToString(2)`) reaches the real emitter. The same applies to `YamlDocument.ToString()`.
+F# type extensions cannot override the virtual `ToString()` declared on the original type. For
+`YamlValue` a no-argument call therefore resolves to an explicit `ToString()` override that returns the
+compact debug print (`{"name": "web"; "port": 8080}`), the same text `[<StructuredFormatDisplay>]` shows in
+F# Interactive and debugger views. Passing any argument (`x.ToString(YamlSaveOptions.None)` or
+`x.ToString(2)`) reaches the real emitter. The same applies to `YamlDocument.ToString()`, except that
+`YamlDocument` has no custom override: the library is compiled `--reflectionfree` (so Native AOT apps do not
+pull in FSharp.Core's reflection-based printf), which means records and unions without an explicit
+override no longer get a structural `ToString()`; a bare call returns the type name.
 
 ## Why the parser is hand-written
 

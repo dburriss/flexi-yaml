@@ -130,7 +130,7 @@ type YamlValue with
             | Some i -> YamlValue.Mapping(properties |> Array.mapi (fun idx (k, v) -> if idx = i then (k, value) else (k, v)))
             | None -> YamlValue.Mapping(Array.append properties [| (key, value) |])
         | YamlValue.Null -> YamlValue.Mapping [| (key, value) |]
-        | _ -> failwithf "YamlValue.SetProperty: not a mapping: %O" this
+        | _ -> failwith ("YamlValue.SetProperty: not a mapping: " + string this)
 
     /// Removes a string-keyed property. A no-op (returns `this` unchanged) if `this` is not a
     /// mapping, or the property is not present.
@@ -166,7 +166,7 @@ type YamlValue with
                     | YamlValue.Mapping ps -> ps
                     | YamlValue.Null -> [||]
                     | _ when overwriteScalars -> [||]
-                    | _ -> failwithf "YamlValue.SetPath: cannot descend into a scalar at key %O (pass overwriteScalars = true to allow)" k
+                    | _ -> failwith ("YamlValue.SetPath: cannot descend into a scalar at key " + string k + " (pass overwriteScalars = true to allow)")
                 match properties |> Array.tryFindIndex (fun (pk, _) -> pk = k) with
                 | Some i ->
                     let childNew = setAt rest (snd properties.[i])
@@ -175,13 +175,13 @@ type YamlValue with
                     let childNew = setAt rest YamlValue.Null
                     YamlValue.Mapping(Array.append properties [| (k, childNew) |])
             | Index idx :: rest ->
-                if idx < 0 then failwithf "YamlValue.SetPath: negative index %d" idx
+                if idx < 0 then failwith ("YamlValue.SetPath: negative index " + string idx)
                 let elements =
                     match node with
                     | YamlValue.Sequence es -> es
                     | YamlValue.Null -> [||]
                     | _ when overwriteScalars -> [||]
-                    | _ -> failwithf "YamlValue.SetPath: cannot descend into a scalar at index %d (pass overwriteScalars = true to allow)" idx
+                    | _ -> failwith ("YamlValue.SetPath: cannot descend into a scalar at index " + string idx + " (pass overwriteScalars = true to allow)")
                 let padded =
                     if idx < elements.Length then elements
                     else Array.append elements (Array.create (idx - elements.Length + 1) YamlValue.Null)
@@ -267,10 +267,15 @@ type YamlValue with
     member this.GetPath(path: YamlPath) : YamlValue =
         match this.TryGetPath(path) with
         | Some v -> v
-        | None -> failwithf "YamlValue.GetPath: path not found: %A" path.Steps
+        | None ->
+            let describe (step: YamlPathStep) =
+                match step with
+                | Key k -> "Key " + string k
+                | Index i -> "Index " + string i
+            failwith ("YamlValue.GetPath: path not found: [" + String.concat "; " (List.map describe path.Steps) + "]")
 
     /// Reads the value at the string-path DSL location `path`, raising if not found.
     member this.GetPath(path: string) : YamlValue =
         match this.TryGetPath(path) with
         | Some v -> v
-        | None -> failwithf "YamlValue.GetPath: path not found: %s" path
+        | None -> failwith ("YamlValue.GetPath: path not found: " + path)

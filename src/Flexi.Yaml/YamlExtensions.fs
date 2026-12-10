@@ -29,8 +29,8 @@ type YamlValue with
             | _ ->
                 match Boolean.TryParse s with
                 | true, b -> b
-                | false, _ -> failwithf "YamlValue.AsBoolean: not a boolean: %O" this
-        | _ -> failwithf "YamlValue.AsBoolean: not a boolean: %O" this
+                | false, _ -> failwith ("YamlValue.AsBoolean: not a boolean: " + string this)
+        | _ -> failwith ("YamlValue.AsBoolean: not a boolean: " + string this)
 
     /// Gets a number as an integer, assuming the value fits in an `int` — a `Number`, a `Float`
     /// (truncated), or a `String` containing an integer.
@@ -42,8 +42,8 @@ type YamlValue with
         | YamlValue.String s ->
             match YamlPortable.tryParseInt32 s culture with
             | Some v -> v
-            | None -> failwithf "YamlValue.AsInteger: not an integer: %O" this
-        | _ -> failwithf "YamlValue.AsInteger: not an integer: %O" this
+            | None -> failwith ("YamlValue.AsInteger: not an integer: " + string this)
+        | _ -> failwith ("YamlValue.AsInteger: not an integer: " + string this)
 
     /// Gets a number as a 64-bit integer, assuming the value fits.
     member this.AsInteger64(?cultureInfo: CultureInfo) : int64 =
@@ -54,8 +54,8 @@ type YamlValue with
         | YamlValue.String s ->
             match YamlPortable.tryParseInt64 s culture with
             | Some v -> v
-            | None -> failwithf "YamlValue.AsInteger64: not an integer: %O" this
-        | _ -> failwithf "YamlValue.AsInteger64: not an integer: %O" this
+            | None -> failwith ("YamlValue.AsInteger64: not an integer: " + string this)
+        | _ -> failwith ("YamlValue.AsInteger64: not an integer: " + string this)
 
     /// Gets a number as a decimal, assuming the value fits in a `decimal`.
     member this.AsDecimal(?cultureInfo: CultureInfo) : decimal =
@@ -66,8 +66,8 @@ type YamlValue with
         | YamlValue.String s ->
             match YamlPortable.tryParseDecimal s culture with
             | Some v -> v
-            | None -> failwithf "YamlValue.AsDecimal: not a decimal: %O" this
-        | _ -> failwithf "YamlValue.AsDecimal: not a decimal: %O" this
+            | None -> failwith ("YamlValue.AsDecimal: not a decimal: " + string this)
+        | _ -> failwith ("YamlValue.AsDecimal: not a decimal: " + string this)
 
     /// Gets a number as a float, assuming the value is convertible. Values listed in
     /// `missingValues` (default: `""`, `"#N/A"`) resolve to `nan` instead of failing.
@@ -81,8 +81,8 @@ type YamlValue with
         | YamlValue.String s ->
             match YamlPortable.tryParseFloat s culture with
             | Some v -> v
-            | None -> failwithf "YamlValue.AsFloat: not a float: %O" this
-        | _ -> failwithf "YamlValue.AsFloat: not a float: %O" this
+            | None -> failwith ("YamlValue.AsFloat: not a float: " + string this)
+        | _ -> failwith ("YamlValue.AsFloat: not a float: " + string this)
 
     /// Gets the string value of an element, assuming the value is a scalar. Returns the empty
     /// string for `YamlValue.Null`.
@@ -95,7 +95,7 @@ type YamlValue with
         | YamlValue.Number n -> n.ToString(culture)
         | YamlValue.Float f -> f.ToString(culture)
         | YamlValue.Timestamp t -> t.ToString("o", culture)
-        | _ -> failwithf "YamlValue.AsString: not a scalar: %O" this
+        | _ -> failwith ("YamlValue.AsString: not a scalar: " + string this)
 
     /// Gets the datetime value of an element — either a `Timestamp`, or a string containing a
     /// well-formed ISO date/date-time.
@@ -109,13 +109,13 @@ type YamlValue with
             // scalar resolver already understands are accepted.
             match YamlScalar.resolvePlainScalar (s.Trim()) with
             | YamlValue.Timestamp t -> t.DateTime
-            | _ -> failwithf "YamlValue.AsDateTime: not a datetime: %O" this
+            | _ -> failwith ("YamlValue.AsDateTime: not a datetime: " + string this)
 #else
             match DateTime.TryParse(s, culture, DateTimeStyles.RoundtripKind) with
             | true, v -> v
-            | false, _ -> failwithf "YamlValue.AsDateTime: not a datetime: %O" this
+            | false, _ -> failwith ("YamlValue.AsDateTime: not a datetime: " + string this)
 #endif
-        | _ -> failwithf "YamlValue.AsDateTime: not a datetime: %O" this
+        | _ -> failwith ("YamlValue.AsDateTime: not a datetime: " + string this)
 
     /// Gets the datetime offset of an element — either a `Timestamp`, or a string containing an
     /// ISO date-time with offset.
@@ -128,13 +128,13 @@ type YamlValue with
             // See `AsDateTime`: only ISO shapes under Fable.
             match YamlScalar.resolvePlainScalar (s.Trim()) with
             | YamlValue.Timestamp t -> t
-            | _ -> failwithf "YamlValue.AsDateTimeOffset: not a datetime offset: %O" this
+            | _ -> failwith ("YamlValue.AsDateTimeOffset: not a datetime offset: " + string this)
 #else
             match DateTimeOffset.TryParse(s, culture, DateTimeStyles.AssumeUniversal) with
             | true, v -> v
-            | false, _ -> failwithf "YamlValue.AsDateTimeOffset: not a datetime offset: %O" this
+            | false, _ -> failwith ("YamlValue.AsDateTimeOffset: not a datetime offset: " + string this)
 #endif
-        | _ -> failwithf "YamlValue.AsDateTimeOffset: not a datetime offset: %O" this
+        | _ -> failwith ("YamlValue.AsDateTimeOffset: not a datetime offset: " + string this)
 
     /// Gets the timespan value of an element, assuming it is a string containing a well-formed
     /// time span.
@@ -144,8 +144,8 @@ type YamlValue with
         | YamlValue.String s ->
             match TimeSpan.TryParse(s, culture) with
             | true, v -> v
-            | false, _ -> failwithf "YamlValue.AsTimeSpan: not a timespan: %O" this
-        | _ -> failwithf "YamlValue.AsTimeSpan: not a timespan: %O" this
+            | false, _ -> failwith ("YamlValue.AsTimeSpan: not a timespan: " + string this)
+        | _ -> failwith ("YamlValue.AsTimeSpan: not a timespan: " + string this)
 
     /// Gets the guid value of an element, assuming it is a string containing a well-formed guid.
     member this.AsGuid() : Guid =
@@ -153,8 +153,8 @@ type YamlValue with
         | YamlValue.String s ->
             match Guid.TryParse s with
             | true, g -> g
-            | false, _ -> failwithf "YamlValue.AsGuid: not a guid: %O" this
-        | _ -> failwithf "YamlValue.AsGuid: not a guid: %O" this
+            | false, _ -> failwith ("YamlValue.AsGuid: not a guid: " + string this)
+        | _ -> failwith ("YamlValue.AsGuid: not a guid: " + string this)
 
     // -----------------------------------------------------------------
     // Collection accessors
@@ -197,7 +197,7 @@ type YamlValue with
     member this.GetProperty(propertyName: string) : YamlValue =
         match this.TryGetProperty propertyName with
         | Some v -> v
-        | None -> failwithf "YamlValue.GetProperty: property '%s' not found" propertyName
+        | None -> failwith ("YamlValue.GetProperty: property '" + propertyName + "' not found")
 
     /// Gets the string-keyed properties of a mapping, as name-value pairs. Non-string keys are
     /// skipped — use `Entries` for all of them.
@@ -249,8 +249,8 @@ type YamlValue with
                 if index >= 0 && index < elements.Length then
                     elements.[index]
                 else
-                    failwithf "YamlValue.Item: index %d out of bounds (length %d)" index elements.Length
-            | _ -> failwithf "YamlValue.Item: not a sequence: %O" this
+                    failwith ("YamlValue.Item: index " + string index + " out of bounds (length " + string elements.Length + ")")
+            | _ -> failwith ("YamlValue.Item: not a sequence: " + string this)
 
     // -----------------------------------------------------------------
     // Enumeration
@@ -260,7 +260,7 @@ type YamlValue with
     member this.GetEnumerator() : IEnumerator<YamlValue> =
         match this with
         | YamlValue.Sequence elements -> (elements :> seq<YamlValue>).GetEnumerator()
-        | _ -> failwithf "YamlValue.GetEnumerator: not a sequence: %O" this
+        | _ -> failwith ("YamlValue.GetEnumerator: not a sequence: " + string this)
 
 /// Gets a property of a YAML mapping. Equivalent to `YamlValue.GetProperty`, enabling
 /// `info?name?first`-style dotted property access.

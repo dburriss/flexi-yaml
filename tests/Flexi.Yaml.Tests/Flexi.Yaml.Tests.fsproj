@@ -26,6 +26,7 @@
     <Compile Include="ConformanceTests.fs" />
     <Compile Include="PositionTests.fs" />
     <Compile Include="PlaceholderTests.fs" />
+    <Compile Include="AotTests.fs" />
   </ItemGroup>
 
   <ItemGroup>

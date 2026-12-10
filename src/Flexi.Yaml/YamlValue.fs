@@ -58,6 +58,11 @@ type YamlValue =
                 "{" + items + "}"
         print this
 
+    /// The same compact representation as `StructuredFormatDisplay`. Written out by hand because
+    /// the library is compiled `--reflectionfree` (so the compiler no longer generates a
+    /// `%+A`-based `ToString`/`__DebugDisplay`, which pulls reflection-based printf into Native AOT).
+    override this.ToString() = this._Print
+
 /// A single step in a path from the document root down to a node — either a mapping key or a
 /// sequence index.
 type YamlPathStep =

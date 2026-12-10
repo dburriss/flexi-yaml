@@ -18,7 +18,7 @@ let testsDir = Path.Combine(root, "tests", "Flexi.Yaml.Tests")
 let outDir = Path.Combine(root, "tests", "Flexi.Yaml.Fable")
 
 /// Test files left out of the Fable run: RoundTripTests is FsCheck-based (see docs/fable.md).
-let skipFiles = set [ "RoundTripTests.fs"; "PlaceholderTests.fs" ]
+let skipFiles = set [ "RoundTripTests.fs"; "PlaceholderTests.fs"; "AotTests.fs" ]
 
 let fsprojOrder () =
     let text = File.ReadAllText(Path.Combine(testsDir, "Flexi.Yaml.Tests.fsproj"))
