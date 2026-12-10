@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-10
+
+### Fixed
+
+- The 0.3.0 tag was cut from a commit that did not build (`%A` in `GetPath` under `--reflectionfree`), so 0.3.0 was never published. 0.3.1 carries the same changes as 0.3.0 with the build fixed.
+
 ## [0.3.0] - 2026-12-09
 
 ### Fixed
